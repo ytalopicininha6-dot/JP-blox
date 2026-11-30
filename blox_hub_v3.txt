@@ -1,0 +1,473 @@
+getgenv().Farm=true
+getgenv().Weapon=getgenv().Weapon or"Melee"
+local P,RS,TS,VU,RN=game:GetService("Players"),game:GetService("ReplicatedStorage"),game:GetService("TweenService"),game:GetService("VirtualUser"),game:GetService("RunService")
+local CS,VIM=game:GetService("CollectionService"),game:GetService("VirtualInputManager")
+local lp=P.LocalPlayer
+repeat task.wait()until lp:FindFirstChild("Data")and lp.Character
+local CF=RS.Remotes.CommF_
+local N=RS.Modules.Net
+local RA,RH=N["RE/RegisterAttack"],N["RE/RegisterHit"]
+local SEA=({[2753915549]=1,[85211729168715]=1,[4442272183]=2,[79091703265657]=2,[7449423635]=3,[100117331123089]=3})[game.PlaceId]or 1
+local Q={
+{1,9,"BanditQuest1",1,"Bandit",1059.37,15.45,1550.42,1148.87,16.43,1630.54,"Pirates"},
+{1,9,"MarineQuest",1,"Trainee",-2709.67,24.52,2104.17,-2709.67,24.52,2104.17,"Marines"},
+{10,14,"JungleQuest",1,"Monkey",-1598.08,35.55,153.38,-1448.14,67.85,11.46},
+{15,29,"JungleQuest",2,"Gorilla",-1598.08,35.55,153.38,-1129.88,40.46,-525.42},
+{30,39,"BuggyQuest1",1,"Pirate",-1140.08,4.75,3827.4,-1103.51,13.75,3896.09},
+{40,59,"BuggyQuest1",2,"Brute",-1140.08,4.75,3827.4,-1140.08,14.8,4322.92},
+{60,74,"DesertQuest",1,"Desert Bandit",896.52,6.44,4390.15,984.99,16.11,4417.91},
+{75,89,"DesertQuest",2,"Desert Officer",896.52,6.44,4390.15,1547.15,14.45,4381.8},
+{90,99,"SnowQuest",1,"Snow Bandit",1386.81,87.27,-1298.36,1356.3,105.77,-1328.24},
+{100,119,"SnowQuest",2,"Snowman",1386.81,87.27,-1298.36,1218.8,138.01,-1488.03},
+}
+local Q2={
+{700,724,"Area1Quest",1,"Raider",-429.0,71.8,1836.2,-728.3,52.8,2345.8},
+{725,774,"Area1Quest",2,"Mercenary",-429.0,71.8,1836.2,-1004.3,80.2,1424.6},
+{775,799,"Area2Quest",1,"Swan Pirate",638.4,71.8,918.3,1068.7,137.6,1322.1},
+{800,874,"Area2Quest",2,"Factory Staff",638.4,71.8,918.3,73.8,81.9,-27.5},
+{875,899,"MarineQuest3",1,"Marine Lieutenant",-2440.8,71.7,-3216.1,-2821.4,75.9,-3070.1},
+{900,949,"MarineQuest3",2,"Marine Captain",-2440.8,71.7,-3216.1,-1861.2,80.2,-3254.7},
+{950,974,"ZombieQuest",1,"Zombie",-5497.1,47.6,-795.2,-5657.8,79.0,-928.7},
+{975,999,"ZombieQuest",2,"Vampire",-5497.1,47.6,-795.2,-6037.7,32.2,-1340.7},
+{1000,1049,"SnowMountainQuest",1,"Snow Trooper",609.9,400.1,-5372.3,549.2,427.4,-5563.7},
+{1050,1099,"SnowMountainQuest",2,"Winter Warrior",609.9,400.1,-5372.3,1142.8,475.6,-5199.4},
+{1100,1124,"IceSideQuest",1,"Lab Subordinate",-6064.1,15.2,-4903.0,-5707.5,16.0,-4513.4},
+{1125,1174,"IceSideQuest",2,"Horned Warrior",-6064.1,15.2,-4903.0,-6341.4,16.0,-5723.2},
+{1175,1199,"FireSideQuest",1,"Magma Ninja",-5428.0,16.0,-5299.4,-5449.7,76.7,-5808.2},
+{1200,1249,"FireSideQuest",2,"Lava Pirate",-5428.0,16.0,-5299.4,-5213.3,49.7,-4701.5},
+{1250,1274,"ShipQuest1",1,"Ship Deckhand",1037.8,125.1,32911.6,1212.0,150.8,33059.3},
+{1275,1299,"ShipQuest1",2,"Ship Engineer",1037.8,125.1,32911.6,919.5,43.5,32780.0},
+{1300,1324,"ShipQuest2",1,"Ship Steward",968.8,125.1,33244.1,919.4,129.6,33436.0},
+{1325,1349,"ShipQuest2",2,"Ship Officer",968.8,125.1,33244.1,1036.0,181.4,33315.7},
+{1350,1374,"FrostQuest",1,"Arctic Warrior",5668.1,28.2,-6484.6,5935.5,77.3,-6472.8},
+{1375,1424,"FrostQuest",2,"Snow Lurker",5668.1,28.2,-6484.6,5628.5,57.6,-6618.3},
+{1425,1449,"ForgottenQuest",1,"Sea Soldier",-3054.4,235.5,-10142.8,-3028.2,64.7,-9775.4},
+{1450,1499,"ForgottenQuest",2,"Water Fighter",-3054.4,235.5,-10142.8,-3352.9,285.0,-10534.8},
+}
+local QS=SEA==2 and Q2 or Q
+local BL={{"The Gorilla King","Bobby","Yeti","Mob Leader","Vice Admiral","Warden","Chief Warden","Swan","Magma Admiral","Fishman Lord","Wysper","Thunder God","Cyborg"},{"Diamond","Jeremy","Fajita","Don Swan","Smoke Admiral","Awakened Ice Admiral","Tide Keeper","Cursed Captain","Darkbeard","Order"},{"Stone","Island Empress","Kilo Admiral","Captain Elephant","Beautiful Pirate","Cake Queen","Longma","Soul Reaper"}}
+local C={Farm=true,Weapon=getgenv().Weapon,Scale="Normal",Pct=70,MastSel="Auto",SZ=true,SX=true,SC=true,SV=true,SF=true}
+local st
+local function S(t)if st then st.Text="Status: "..t end end
+local function root()local c=lp.Character return c and c:FindFirstChild("HumanoidRootPart")end
+local WORK={"Factory","Elite","Boss","AllBoss","MF","MG","MS","Farm","Mob","Ecto","Near","Chest"}
+local function on()for _,k in ipairs(WORK)do if C[k]then return true end end return false end
+local function qinfo()
+local m=lp.PlayerGui:FindFirstChild("Main")local q=m and m:FindFirstChild("Quest")
+if not(q and q.Visible)then return false,nil,nil,""end
+local ok,t=pcall(function()return q.Container.QuestTitle.Title.Text end)
+t=ok and tostring(t)or""
+local n,x=t:match("%((%d+)/(%d+)%)")
+return true,tonumber(n),tonumber(x),t
+end
+local function active()
+local v,n,x,t=qinfo()
+if not v then task.wait(.7)v,n,x,t=qinfo()if not v then return false,"" end end
+return not(n and x and n>=x),t
+end
+local function pick()
+local l,t=lp.Data.Level.Value,lp.Team and lp.Team.Name
+for _,q in ipairs(QS)do if l>=q[1]and l<=q[2]and(not q[12]or q[12]==t)then return q end end
+end
+local function rowBy(n)for _,q in ipairs(QS)do if q[5]==n then return q end end end
+local function mobNames()local l,s={},{}for _,q in ipairs(QS)do if not s[q[5]]then s[q[5]]=1 l[#l+1]=q[5]end end return l end
+local function hold(on)
+local r=root()if not r then return end
+local b=r:FindFirstChild("BFHold")
+if on and not b then b=Instance.new("BodyVelocity")b.Name="BFHold"b.MaxForce=Vector3.new(1e9,1e9,1e9)b.Velocity=Vector3.zero b.Parent=r
+elseif not on and b then b:Destroy()end
+end
+local function fly(r,p,sp)
+local cur=r.Position
+local t0=os.clock()
+local lim=(p-cur).Magnitude/sp+6
+while r.Parent and on()and os.clock()-t0<lim do
+local d=p-cur
+local m=d.Magnitude
+if m<2 then break end
+local dt=RN.Heartbeat:Wait()
+cur=cur+d.Unit*math.min(sp*dt,m)
+r.CFrame=CFrame.new(cur)
+r.AssemblyLinearVelocity=Vector3.zero
+end
+return r.Parent~=nil
+end
+local function go(cf)
+local r=root()if not r then return end
+hold(true)
+local p=cf.Position
+if(r.Position-p).Magnitude>150 then
+local cy=math.max(math.max(r.Position.Y,p.Y)+250,400)
+if not fly(r,Vector3.new(r.Position.X,cy,r.Position.Z),300)then return end
+if not fly(r,Vector3.new(p.X,cy,p.Z),300)then return end
+end
+fly(r,p,300)
+end
+local function sid()local ok,s=pcall(function()return tostring(lp.UserId):sub(2,4)..tostring(getupvalues(getrenv()._G.SendHitsToServer)[1]):sub(11,15)end)return ok and s or nil end
+local function hit(m)local p=m:FindFirstChild("RightLowerLeg")or m:FindFirstChild("HumanoidRootPart")pcall(function()RA:FireServer(.5)task.wait()RH:FireServer(p,{},nil,sid())end)end
+local function tool(tt)tt=tt or C.Weapon for _,c in ipairs{lp.Character,lp.Backpack}do if c then for _,t in ipairs(c:GetChildren())do if t:IsA("Tool")and t.ToolTip==tt then return t end end end end end
+local function atk(m)
+local tl=tool()local c=lp.Character
+if tl and c and tl.Parent~=c then pcall(function()c.Humanoid:EquipTool(tl)end)end
+task.spawn(hit,m)
+pcall(function()if tl then tl:Activate()end VU:CaptureController()VU:Button1Down(Vector2.new(500,300))VU:Button1Up(Vector2.new(500,300))end)
+end
+local function key(k)pcall(function()VIM:SendKeyEvent(true,Enum.KeyCode[k],false,game)task.wait(.05)VIM:SendKeyEvent(false,Enum.KeyCode[k],false,game)end)end
+local function skills()for _,k in ipairs{"Z","X","C","V","F"}do if C["S"..k]then task.spawn(key,k)end end end
+local function alive(m)local h=m:FindFirstChildOfClass("Humanoid")return h and h.Health>0 and m:FindFirstChild("HumanoidRootPart")end
+local function nm(m)return(m.Name:gsub("%s*%[.*$",""))end
+local function nearest(f)
+local r=root()if not r then return end
+local best,bd
+for _,m in ipairs(workspace.Enemies:GetChildren())do
+if alive(m)and(not f or f(nm(m)))then
+local d=(m.HumanoidRootPart.Position-r.Position).Magnitude
+if not bd or d<bd then best,bd=m,d end
+end
+end
+return best
+end
+local function kill(m,chk,per)
+per=per or atk
+local h,hr=m:FindFirstChildOfClass("Humanoid"),m:FindFirstChild("HumanoidRootPart")
+if not(h and hr)then return end
+local r=root()
+if r and(r.Position-hr.Position).Magnitude>60 then go(hr.CFrame+Vector3.new(0,30,0))end
+local t0,la,lq=os.clock(),0,os.clock()
+while on()and h.Health>0 and hr.Parent and os.clock()-t0<45 do
+r=root()if not r then break end
+hold(true)
+local ph=lp.Character and lp.Character:FindFirstChildOfClass("Humanoid")
+local up=(ph and ph.Health<ph.MaxHealth*.35)and 150 or 30
+r.CFrame=hr.CFrame+Vector3.new(0,up,0)r.AssemblyLinearVelocity=Vector3.zero
+if os.clock()-la>.1 then la=os.clock()per(m)end
+if chk and os.clock()-lq>.6 then lq=os.clock()if not chk()then break end end
+task.wait()
+end
+end
+local function farmNames(f,row,chk,per)
+local m=nearest(f)
+if m then kill(m,chk,per)return true end
+if row then S("indo para a area: "..row[5])go(CFrame.new(row[9],row[10]+40,row[11]))task.wait(1)end
+return true
+end
+local el={k=0,t=0,f=false}
+local ORDER
+do
+local qkey,pn,pt,lastq=nil,-1,os.clock(),0
+local function questUnit()
+local q=pick()
+if not q then return false end
+local k=q[3]..q[4]
+local act=active()
+if act and qkey~=k then
+if qkey then pcall(function()CF:InvokeServer("AbandonQuest")end)act=false task.wait(.5)else qkey=k end
+end
+if not act and os.clock()-lastq>6 then
+lastq=os.clock()
+S("pegando quest: "..q[5])
+go(CFrame.new(q[6],q[7],q[8]))task.wait(.4)
+pcall(function()CF:InvokeServer("StartQuest",q[3],q[4])end)
+for _=1,10 do task.wait(.2)if qinfo()then break end end
+qkey=k pn=-1 pt=os.clock()
+end
+local v,n=qinfo()
+if v and n then
+if n~=pn then pn=n pt=os.clock()
+elseif os.clock()-pt>60 then pcall(function()CF:InvokeServer("AbandonQuest")end)lastq=0 qkey=nil pt=os.clock()end
+end
+S("farmando "..q[5])
+return farmNames(function(x)return x==q[5]end,q,function()return(active())end)
+end
+local function bossUnit()
+local names=C.AllBoss and BL[SEA]or{C.BossSel}
+for _,m in ipairs(workspace.Enemies:GetChildren())do
+if alive(m)then
+local n=nm(m):lower()
+for _,b in ipairs(names)do if n==tostring(b):lower()then S("boss: "..nm(m))kill(m)return true end end
+end
+end
+return false
+end
+local function eliteUnit()
+if os.clock()-el.t>8 then el.t=os.clock()pcall(function()CF:InvokeServer("EliteHunter")end)end
+el.f=false
+for _,n in ipairs{"Diablo","Urban","Deandre"}do
+local m=workspace.Enemies:FindFirstChild(n)
+if m and alive(m)then
+el.f=true S("elite: "..n)kill(m)
+if not alive(m)then el.k=el.k+1 end
+return true
+end
+end
+return false
+end
+local function factoryUnit()
+local m=workspace.Enemies:FindFirstChild("Core")
+if m and alive(m)then S("factory: Core")kill(m)return true end
+return false
+end
+local function mobUnit()
+local n=C.MobSel
+if not n then return false end
+S("mob: "..n)
+return farmNames(function(x)return x==n end,rowBy(n))
+end
+local function ectoUnit()
+if SEA~=2 then return false end
+local set={["Ship Deckhand"]=1,["Ship Engineer"]=1,["Ship Steward"]=1,["Ship Officer"]=1}
+S("ectoplasm")
+return farmNames(function(x)return set[x]end,rowBy("Ship Deckhand"))
+end
+local function nearUnit()
+local m=nearest()
+if not m then return false end
+S("mais proximo: "..nm(m))kill(m)return true
+end
+local function masteryUnit()
+local tt=C.MF and"Blox Fruit"or C.MG and"Gun"or"Sword"
+local n=C.MastSel
+local q=pick()
+if not n or n=="Auto"then n=q and q[5]end
+if not n then return false end
+S("mastery "..tt..": "..n)
+local per=function(m)
+local h=m:FindFirstChildOfClass("Humanoid")
+if h and h.Health/math.max(h.MaxHealth,1)*100<=C.Pct then
+local tl=tool(tt)local c=lp.Character
+if tl and c and tl.Parent~=c then pcall(function()c.Humanoid:EquipTool(tl)end)end
+skills()
+pcall(function()if tl then tl:Activate()end end)
+else atk(m)end
+end
+return farmNames(function(x)return x==n end,rowBy(n),nil,per)
+end
+local done,dt={},os.clock()
+local function chestUnit()
+local r=root()if not r then return false end
+if os.clock()-dt>120 then done={}dt=os.clock()end
+local best,bd
+for _,c in ipairs(CS:GetTagged("_ChestTagged"))do
+if c.Parent and not done[c]then
+local ok,pv=pcall(function()return c:GetPivot().Position end)
+if ok then local d=(pv-r.Position).Magnitude if not bd or d<bd then best,bd=c,d end end
+end
+end
+if not best then return false end
+done[best]=true
+S("bau")
+go(best:GetPivot())task.wait(.4)
+return true
+end
+ORDER={{"Factory",factoryUnit},{"Elite",eliteUnit},{"Boss",bossUnit},{"AllBoss",bossUnit},{"MF",masteryUnit},{"MG",masteryUnit},{"MS",masteryUnit},{"Farm",questUnit},{"Mob",mobUnit},{"Ecto",ectoUnit},{"Near",nearUnit},{"Chest",chestUnit}}
+end
+RN.Stepped:Connect(function()if on()and lp.Character then for _,p in ipairs(lp.Character:GetDescendants())do if p:IsA("BasePart")then p.CanCollide=false end end end end)
+lp.Idled:Connect(function()VU:CaptureController()VU:ClickButton2(Vector2.new())end)
+-- painel
+local UIS=game:GetService("UserInputService")
+local BG,ROW,TXT,SUB,ACC,OFFC=Color3.fromRGB(18,18,21),Color3.fromRGB(30,30,34),Color3.new(1,1,1),Color3.fromRGB(150,150,158),Color3.fromRGB(88,101,242),Color3.fromRGB(62,62,68)
+local GB,GM,GR,LEFT,TOP=Enum.Font.GothamBold,Enum.Font.GothamMedium,Enum.Font.Gotham,Enum.TextXAlignment.Left,Enum.TextYAlignment.Top
+local function mk(c,p,pr)local o=Instance.new(c)for k,v in pairs(pr or{})do o[k]=v end o.Parent=p return o end
+pcall(function()for _,p in ipairs{gethui and gethui(),game:GetService("CoreGui"),lp.PlayerGui}do local o=p and p:FindFirstChild("JP_KAITUN")if o then o:Destroy()end end end)
+local g=mk("ScreenGui",gethui and gethui()or lp.PlayerGui,{Name="JP_KAITUN",ResetOnSpawn=false})
+local tp=mk("Frame",g,{Size=UDim2.new(0,45,0,45),Position=UDim2.new(0,20,0,20),BackgroundColor3=BG,Active=true,Draggable=true})
+mk("UICorner",tp)mk("UIStroke",tp,{Thickness=2,Color=ACC})
+local tb=mk("TextButton",tp,{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text="JP",Font=GB,TextColor3=ACC,TextSize=18})
+local Main=mk("Frame",g,{Size=UDim2.new(0,480,0,300),Position=UDim2.new(.5,-240,1.2,0),BackgroundColor3=BG,Visible=false,Active=true,Draggable=true})
+local VP,HP=UDim2.new(.5,-240,.5,-150),UDim2.new(.5,-240,1.2,0)
+mk("UICorner",Main,{CornerRadius=UDim.new(0,10)})
+mk("UIStroke",Main,{Thickness=2,Color=ACC})
+local us=mk("UIScale",Main,{Scale=1})
+mk("TextLabel",Main,{Size=UDim2.new(1,-90,0,44),Position=UDim2.fromOffset(14,0),Text="BLOX FARM",Font=GB,TextSize=20,BackgroundTransparency=1,TextColor3=TXT,TextXAlignment=LEFT})
+local function hide()Main:TweenPosition(HP,"In","Quart",.4,true,function()Main.Visible=false tp.Visible=true end)end
+local mn=mk("TextButton",Main,{Size=UDim2.new(0,30,0,30),Position=UDim2.new(1,-70,0,7),BackgroundTransparency=1,Text="—",Font=GB,TextColor3=TXT,TextSize=18})
+local cb=mk("TextButton",Main,{Size=UDim2.new(0,30,0,30),Position=UDim2.new(1,-38,0,7),BackgroundTransparency=1,Text="✕",Font=GB,TextColor3=TXT,TextSize=18})
+mn.MouseButton1Click:Connect(hide)cb.MouseButton1Click:Connect(hide)
+tb.MouseButton1Click:Connect(function()Main.Visible=true tp.Visible=false Main:TweenPosition(VP,"Out","Quart",.5,true)end)
+local pages,tabs={},{}
+local function Show(n)for k,p in pairs(pages)do p.Visible=k==n end for k,b in pairs(tabs)do b.TextColor3=k==n and ACC or SUB end end
+local side=mk("ScrollingFrame",Main,{Position=UDim2.new(0,8,0,48),Size=UDim2.new(0,116,1,-58),BackgroundTransparency=1,ScrollBarThickness=2,ScrollBarImageColor3=ACC,BorderSizePixel=0,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new()})
+mk("UIListLayout",side,{Padding=UDim.new(0,4)})
+local function Page(n)
+local b=mk("TextButton",side,{Size=UDim2.new(1,-4,0,34),BackgroundColor3=ROW,Text=n,Font=GM,TextSize=11,TextColor3=SUB,TextWrapped=true,AutoButtonColor=false})
+mk("UICorner",b,{CornerRadius=UDim.new(0,6)})
+tabs[n]=b
+local p=mk("ScrollingFrame",Main,{Position=UDim2.new(0,132,0,48),Size=UDim2.new(1,-140,1,-58),BackgroundTransparency=1,ScrollBarThickness=2,ScrollBarImageColor3=ACC,BorderSizePixel=0,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),Visible=false})
+mk("UIListLayout",p,{Padding=UDim.new(0,5)})
+pages[n]=p
+b.MouseButton1Click:Connect(function()Show(n)end)
+return p
+end
+local function Row(p,h)local r=mk("Frame",p,{Size=UDim2.new(1,-6,0,h or 38),BackgroundColor3=ROW})mk("UICorner",r,{CornerRadius=UDim.new(0,6)})return r end
+local function Lbl(p,t,w)return mk("TextLabel",p,{BackgroundTransparency=1,Position=UDim2.fromOffset(12,0),Size=UDim2.new(w or .6,0,1,0),Text=t,Font=GM,TextSize=13,TextColor3=TXT,TextXAlignment=LEFT,TextWrapped=true})end
+local function Head(p,t)mk("TextLabel",p,{Size=UDim2.new(1,-6,0,28),BackgroundTransparency=1,Text=t,Font=GB,TextColor3=TXT,TextSize=18,TextXAlignment=LEFT})end
+local function Info(p,t,s)
+local r=Row(p,44)
+mk("TextLabel",r,{BackgroundTransparency=1,Position=UDim2.fromOffset(12,5),Size=UDim2.new(1,-24,0,16),Text=t,Font=GM,TextSize=13,TextColor3=TXT,TextXAlignment=LEFT})
+return mk("TextLabel",r,{BackgroundTransparency=1,Position=UDim2.fromOffset(12,23),Size=UDim2.new(1,-24,0,16),Text=s,Font=GR,TextSize=10,TextColor3=SUB,TextXAlignment=LEFT})
+end
+local function Toggle(p,text,k,wired)
+local r=Row(p)
+Lbl(r,text..(wired==false and"  · em breve"or""),.75)
+local sw=mk("Frame",r,{Size=UDim2.fromOffset(44,22),Position=UDim2.new(1,-56,.5,-11),BackgroundColor3=OFFC})
+mk("UICorner",sw,{CornerRadius=UDim.new(1,0)})
+local kn=mk("Frame",sw,{Size=UDim2.fromOffset(16,16),Position=UDim2.fromOffset(3,3),BackgroundColor3=TXT})
+mk("UICorner",kn,{CornerRadius=UDim.new(1,0)})
+local function paint()local o=C[k]and true or false
+TS:Create(sw,TweenInfo.new(.15),{BackgroundColor3=o and ACC or OFFC}):Play()
+TS:Create(kn,TweenInfo.new(.15),{Position=UDim2.fromOffset(o and 25 or 3,3)}):Play()end
+paint()
+local b=mk("TextButton",r,{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=""})
+b.MouseButton1Click:Connect(function()C[k]=not C[k]paint()if not on()then S("parado")end end)
+end
+local function Drop(p,text,list,k,multi)
+local w=mk("Frame",p,{Size=UDim2.new(1,-6,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1})
+mk("UIListLayout",w,{Padding=UDim.new(0,3)})
+local r=Row(w)r.Size=UDim2.new(1,0,0,38)
+Lbl(r,text,.5)
+local car=mk("TextLabel",r,{BackgroundTransparency=1,Position=UDim2.new(.5,-4,0,0),Size=UDim2.new(0,20,1,0),Text="^",Font=GB,TextSize=14,TextColor3=SUB})
+local function val()
+if multi then local s={}for _,o in ipairs(list())do if C["S"..o]then s[#s+1]=o end end return #s>0 and table.concat(s,", ")or"..."end
+return tostring(C[k]or"...")
+end
+local b=mk("TextButton",r,{Size=UDim2.new(.42,0,0,26),Position=UDim2.new(.58,-8,.5,-13),BackgroundColor3=Color3.fromRGB(44,44,50),Text=val(),Font=GB,TextSize=12,TextColor3=TXT,TextTruncate=Enum.TextTruncate.AtEnd})
+mk("UICorner",b,{CornerRadius=UDim.new(0,6)})
+local o=mk("Frame",w,{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,Visible=false})
+mk("UIListLayout",o,{Padding=UDim.new(0,3)})
+local build
+build=function()
+for _,c in ipairs(o:GetChildren())do if c:IsA("TextButton")then c:Destroy()end end
+for _,opt in ipairs(list())do
+local sel=false
+if multi then sel=C["S"..opt]and true or false else sel=C[k]==opt end
+local ob=mk("TextButton",o,{Size=UDim2.new(1,0,0,28),BackgroundColor3=sel and ACC or Color3.fromRGB(40,40,46),Text=tostring(opt),Font=GM,TextSize=12,TextColor3=TXT,AutoButtonColor=false})
+mk("UICorner",ob,{CornerRadius=UDim.new(0,6)})
+ob.MouseButton1Click:Connect(function()
+if multi then C["S"..opt]=not C["S"..opt]else C[k]=opt o.Visible=false car.Text="^"end
+if k=="Weapon"then getgenv().Weapon=C[k]end
+if k=="Scale"then us.Scale=({Pequeno=.8,Normal=1,Grande=1.2})[C[k]]or 1 end
+b.Text=val()
+task.defer(build)
+end)
+end
+end
+b.MouseButton1Click:Connect(function()o.Visible=not o.Visible car.Text=o.Visible and"v"or"^"if o.Visible then build()end end)
+end
+local function Slider(p,text,sub,mn,mx,k)
+local r=Row(p,58)
+mk("TextLabel",r,{BackgroundTransparency=1,Position=UDim2.fromOffset(12,6),Size=UDim2.new(.5,-6,0,16),Text=text,Font=GM,TextSize=12,TextColor3=TXT,TextXAlignment=LEFT})
+mk("TextLabel",r,{BackgroundTransparency=1,Position=UDim2.fromOffset(12,24),Size=UDim2.new(.5,-6,0,30),Text=sub,Font=GR,TextSize=9,TextColor3=SUB,TextXAlignment=LEFT,TextYAlignment=TOP,TextWrapped=true})
+local v=mk("TextLabel",r,{BackgroundTransparency=1,Position=UDim2.new(.5,0,0,0),Size=UDim2.new(0,34,1,0),Text=tostring(C[k]),Font=GB,TextSize=14,TextColor3=TXT})
+local tr=mk("Frame",r,{Position=UDim2.new(.5,40,.5,-3),Size=UDim2.new(.5,-52,0,6),BackgroundColor3=OFFC})
+mk("UICorner",tr,{CornerRadius=UDim.new(1,0)})
+local f0=(C[k]-mn)/(mx-mn)
+local fill=mk("Frame",tr,{Size=UDim2.new(f0,0,1,0),BackgroundColor3=ACC})
+mk("UICorner",fill,{CornerRadius=UDim.new(1,0)})
+local kn=mk("Frame",tr,{Size=UDim2.fromOffset(14,14),Position=UDim2.new(f0,-7,.5,-7),BackgroundColor3=TXT})
+mk("UICorner",kn,{CornerRadius=UDim.new(1,0)})
+local hit=mk("TextButton",r,{Position=UDim2.new(.5,34,.5,-16),Size=UDim2.new(.5,-40,0,32),BackgroundTransparency=1,Text=""})
+local function setv(x)
+local f=math.clamp((x-tr.AbsolutePosition.X)/math.max(tr.AbsoluteSize.X,1),0,1)
+local n=math.floor(mn+(mx-mn)*f+.5)
+C[k]=n v.Text=tostring(n)
+fill.Size=UDim2.new(f,0,1,0)kn.Position=UDim2.new(f,-7,.5,-7)
+end
+local drag=false
+local function isIn(i)return i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch end
+hit.InputBegan:Connect(function(i)if isIn(i)then drag=true p.ScrollingEnabled=false setv(i.Position.X)end end)
+UIS.InputChanged:Connect(function(i)if drag and(i.UserInputType==Enum.UserInputType.MouseMovement or i.UserInputType==Enum.UserInputType.Touch)then setv(i.Position.X)end end)
+UIS.InputEnded:Connect(function(i)if drag and isIn(i)then drag=false p.ScrollingEnabled=true end end)
+end
+local function Action(p,text,fn)
+local r=Row(p)
+Lbl(r,text,.9)
+local b=mk("TextButton",r,{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=""})
+b.MouseButton1Click:Connect(fn)
+end
+local pInfo=Page("Info And Status")
+local pF=Page("Farming")
+for _,n in ipairs{"Setting","Fishing","Quest And Item","Sea Event","Volcano Event","Mirage And Race","Stats And Esp","Fruit And Raid","Local Player"}do
+local p=Page(n)Head(p,n)Info(p,"Em breve","Ainda nao tem funcoes aqui")
+end
+Head(pInfo,"Info And Status")
+st=Info(pInfo,"Farm","Status: iniciando")
+local sr=Row(pInfo,110)
+local stats=mk("TextLabel",sr,{BackgroundTransparency=1,Position=UDim2.fromOffset(12,8),Size=UDim2.new(1,-24,1,-16),Text="",Font=GM,TextSize=13,TextColor3=TXT,TextXAlignment=LEFT,TextYAlignment=TOP})
+local function bossList()return BL[SEA]or{}end
+local function mastList()local l={"Auto"}for _,n in ipairs(mobNames())do l[#l+1]=n end return l end
+Drop(pF,"Select Weapon",function()return{"Melee","Sword","Blox Fruit","Gun"}end,"Weapon")
+Drop(pF,"UI Scale",function()return{"Pequeno","Normal","Grande"}end,"Scale")
+Head(pF,"Farming")
+Toggle(pF,"Auto Farm Level","Farm")
+Toggle(pF,"Auto Farm Nearest","Near")
+Toggle(pF,"Auto Factory Raid","Factory")
+Toggle(pF,"Auto Pirate Raid","PirateRaid",false)
+Toggle(pF,"Auto Farm Ectoplasm","Ecto")
+Head(pF,"Chest")
+Toggle(pF,"Auto Farm Chest","Chest")
+Toggle(pF,"Auto Chest Bypass","ChestBy",false)
+Toggle(pF,"Stop Farm for FOD & Chalice","FOD",false)
+Head(pF,"Berry")
+Toggle(pF,"Auto Farm Berry","Berry",false)
+Toggle(pF,"Auto Farm Berry + Hop","BerryHop",false)
+Head(pF,"Farm Mob")
+Drop(pF,"Select Mob",mobNames,"MobSel")
+Toggle(pF,"Auto Farm Mob","Mob")
+Head(pF,"Farm Island")
+Drop(pF,"Select Island",function()return{"-"}end,"IslSel")
+Toggle(pF,"Auto Farm Island","Island",false)
+Head(pF,"Elite Hunter")
+local elL=Info(pF,"Elite Hunter","Status: ❌ | Killed: 0")
+Toggle(pF,"Auto Farm Elite Hunter","Elite")
+Toggle(pF,"Auto Farm Elite Hunter + Hop","EliteHop",false)
+Head(pF,"Rip Indra")
+Toggle(pF,"Auto Farm Rip Indra","Indra",false)
+Toggle(pF,"Auto Unlocked Haki","Haki",false)
+Head(pF,"Cake Prince")
+Info(pF,"Cake Princes","Killed : 0")
+Toggle(pF,"Auto Farm Cake Prince","Cake",false)
+Toggle(pF,"Accept Quests","CakeQ",false)
+Toggle(pF,"Auto Summon Cake Prince","CakeS",false)
+Toggle(pF,"Auto Farm Dough King","Dough",false)
+Head(pF,"Tyrant of the Skies")
+Info(pF,"Boss Spawn","❌")
+Action(pF,"Check Status Eyes",function()S("Check Status Eyes: em breve")end)
+Toggle(pF,"Auto Farm Tyrant of the Skies","Tyrant",false)
+Toggle(pF,"Auto Summon Tyrant of the Skies","TyrantS",false)
+Head(pF,"Material")
+Drop(pF,"Select Material",function()return{"-"}end,"MatSel")
+Toggle(pF,"Auto Farm Material","Mat",false)
+Head(pF,"Boss")
+Drop(pF,"Select Boss",bossList,"BossSel")
+Toggle(pF,"Auto Farm Boss","Boss")
+Toggle(pF,"Accept Quests","BossQ",false)
+Toggle(pF,"Auto Farm All Boss","AllBoss")
+Head(pF,"Mastery")
+Drop(pF,"Choose Island",mastList,"MastSel")
+Slider(pF,"NPC Health % Switch to Weapon","Switches to mastery weapon when NPC HP drops below this percent",10,90,"Pct")
+Drop(pF,"Select Skills",function()return{"Z","X","C","V","F"}end,nil,true)
+Toggle(pF,"Auto Mastery Fruits","MF")
+Toggle(pF,"Auto Mastery Gun","MG")
+Toggle(pF,"Auto Mastery All Sword","MS")
+Show("Farming")
+local function dv(n)local d=lp:FindFirstChild("Data")d=d and d:FindFirstChild(n)return d and d.Value or"?"end
+task.spawn(function()
+while task.wait(2)do
+stats.Text="Level: "..dv("Level").."\nSea: "..SEA.."\nRace: "..dv("Race").."\nBeli: "..dv("Beli").."\nFragmentos: "..dv("Fragments")
+elL.Text="Status: "..(el.f and"✅"or"❌").." | Killed: "..el.k
+end
+end)
+while task.wait(.1)do
+if on()then
+pcall(hold,true)
+local did=false
+for _,o in ipairs(ORDER)do
+if C[o[1]]then
+local ok,r=pcall(o[2])
+if not ok then S("erro: "..tostring(r):sub(1,60))task.wait(1)end
+if ok and r then did=true break end
+end
+end
+if not did then task.wait(.5)end
+else pcall(hold,false)end
+end
